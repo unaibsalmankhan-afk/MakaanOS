@@ -38,20 +38,29 @@ KEY FEATURES:
 - Browse verified Contractors (Thekedar), Architects, Plumbers, Electricians, and Material Suppliers by city, or post your own listing in Contractor Mode.
 - Explore 2D floor plans (3 Marla to 1 Kanal) and an interactive step-by-step construction quality checklist.
 
-Simple, colorful, bilingual (English & Roman Urdu friendly), and works completely offline with local auto-save!
+6. 1-to-1 Online Consultation & Pro Subscriptions
+- Book 1-to-1 online video/audio consultations and drawing reviews with verified PEC Civil Engineers, Structural Engineers, Architects & Quantity Surveyors.
+- Flexible Starter Free, Builder Pro (2 free calls/month), and VIP Expert subscription plans.
+
+Support & Inquiries: unaibsalmankhan@gmail.com
+Simple, colorful, bilingual (English & Roman Urdu friendly), and works offline with local auto-save!
 ```
 
-### Category & Tags
+### Category, Developer Email & Subscriptions (Play Console)
+- **Developer Contact Email**: `unaibsalmankhan@gmail.com`
 - **Category**: `House & Home` (or `Tools`)
 - **Tags**: `Construction`, `Calculator`, `Home Design`, `Project Management`, `Architecture`
-- **Content Rating (IARC)**: `Everyone` / `PEGI 3` (answer "No" to violence, gambling, user-generated public chat, etc.)
+- **Content Rating (IARC)**: `Everyone` / `PEGI 3`
+- **Play Console Subscription Product IDs** (Monetize → Subscriptions):
+  - `tameerpro_builder_pro_monthly` — Builder Pro (Rs. 1,499/mo, 2× 1-to-1 Expert Consultations)
+  - `tameerpro_vip_expert_monthly` — VIP Architect & Contractor (Rs. 3,999/mo, up to 10× 1-to-1 Consultations)
 
 ---
 
-## 2. Google Play Data Safety Form (Exact Answers for Offline Build)
-- **Does your app collect or share any of the required user data types?** → **No**
-- **Are all user data stored strictly locally on device?** → **Yes**
-- **Privacy Policy URL**: Host `play_store_assets/PRIVACY_POLICY.html` free on GitHub Pages, Firebase Hosting, or Google Sites (update the support email inside first!), and paste the HTTPS link in Play Console → **App content → Privacy policy**.
+## 2. Google Play Data Safety Form
+- **In-app purchases / Subscriptions**: Handled via Google Play Billing (`in_app_purchase` plugin recommended when activating live Play Billing).
+- **Local App Data**: Stored on-device; no third-party ad tracking SDKs.
+- **Privacy Policy URL**: Host `play_store_assets/PRIVACY_POLICY.html` (already includes `unaibsalmankhan@gmail.com`) free on GitHub Pages or Google Sites and paste the HTTPS link in Play Console → **App content → Privacy policy**.
 
 ---
 

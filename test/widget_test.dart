@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tameer_pro/main.dart';
 import 'package:tameer_pro/models/app_models.dart';
+import 'package:tameer_pro/models/consultation_models.dart';
 import 'package:tameer_pro/models/qto_models.dart';
 import 'package:tameer_pro/services/calculator_engine.dart';
 import 'package:tameer_pro/services/drawing_qto_engine.dart';
@@ -146,6 +147,24 @@ void main() {
       final oldTaskStatus = state.scheduleTasks.first.status;
       state.cycleScheduleTaskStatus(firstTask.id);
       expect(state.scheduleTasks.first.status, isNot(oldTaskStatus));
+
+      // Subscription & 1-to-1 Expert Consultation test
+      expect(
+        ConsultationCatalog.developerSupportEmail,
+        equals('unaibsalmankhan@gmail.com'),
+      );
+      state.activateSubscription(SubscriptionTier.builderPro);
+      expect(state.remainingConsultCredits, equals(2));
+      state.bookExpertConsultation(
+        expert: ConsultationCatalog.experts.first,
+        dateLabel: '30 Dec 2026',
+        timeSlot: '02:00 PM',
+        mode: 'Video Call (1-to-1)',
+        topic: '5 Marla structural drawing review',
+      );
+      expect(state.bookings.length, 1);
+      expect(state.bookings.first.coveredBySubscription, isTrue);
+      expect(state.remainingConsultCredits, equals(1));
     });
   });
 

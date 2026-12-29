@@ -8,11 +8,15 @@ import '../state/app_state.dart';
 class DashboardScreen extends StatelessWidget {
   final AppState appState;
   final void Function(int tabIndex) onNavigateTab;
+  final VoidCallback? onOpenConsult;
+  final VoidCallback? onOpenPrivacy;
 
   const DashboardScreen({
     super.key,
     required this.appState,
     required this.onNavigateTab,
+    this.onOpenConsult,
+    this.onOpenPrivacy,
   });
 
   @override
@@ -198,6 +202,73 @@ class DashboardScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
+
+        // 1-to-1 Expert Consultation & Subscription Banner
+        if (onOpenConsult != null) ...[
+          InkWell(
+            onTap: onOpenConsult,
+            borderRadius: BorderRadius.circular(18),
+            child: Ink(
+              padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF7C3AED), Color(0xFFDB2777)],
+                ),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(11),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(
+                      Icons.video_call_rounded,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isUrdu
+                              ? '1-to-1 Expert Engineer & Architect Call'
+                              : '1-to-1 Expert Engineer & Architect Consult',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14.5,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          isUrdu
+                              ? 'Pro Subscription lein aur mahir engineers se seedha video mashwara karein'
+                              : 'Subscribe & book live 1-on-1 video consultations & drawing reviews',
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    color: Colors.white,
+                    size: 16,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
 
         GridView.count(
           crossAxisCount: 2,

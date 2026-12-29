@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import '../core/local_storage.dart';
 import '../data/seed_data.dart';
 import '../models/app_models.dart';
+import '../models/consultation_models.dart';
 import '../models/qto_models.dart';
 import '../models/schedule_models.dart';
 import '../services/drawing_qto_engine.dart';
@@ -36,6 +37,10 @@ class AppState extends ChangeNotifier {
     startDate: DateTime.now().subtract(const Duration(days: 42)),
   );
 
+  SubscriptionTier _activeSubscription = SubscriptionTier.free;
+  int _remainingConsultCredits = 0;
+  List<ConsultationBooking> _bookings = [];
+
   // Optional calculator preset triggered from House Plans screen
   double? _pendingCalcSqFt;
   int? _pendingCalcFloors;
@@ -50,6 +55,9 @@ class AppState extends ChangeNotifier {
   MaterialRateCard get rateCard => _rateCard;
   String get schedulePlotSize => _schedulePlotSize;
   List<ScheduleTask> get scheduleTasks => List.unmodifiable(_scheduleTasks);
+  SubscriptionTier get activeSubscription => _activeSubscription;
+  int get remainingConsultCredits => _remainingConsultCredits;
+  List<ConsultationBooking> get bookings => List.unmodifiable(_bookings);
   List<ConstructionProject> get projects => List.unmodifiable(_projects);
   List<MarketplaceListing> get listings => List.unmodifiable(_listings);
   List<QuoteRequest> get quotes => List.unmodifiable(_quotes);
@@ -147,6 +155,17 @@ class AppState extends ChangeNotifier {
           _scheduleTasks = loaded;
         }
       }
+      _activeSubscription = SubscriptionTier.values.firstWhere(
+        (t) => t.name == json['activeSubscription'],
+        orElse: () => SubscriptionTier.free,
+      );
+      _remainingConsultCredits =
+          (json['remainingConsultCredits'] as num?)?.toInt() ?? 0;
+      if (json['bookings'] is List) {
+        _bookings = (json['bookings'] as List)
+            .map((e) => ConsultationBooking.fromJson(e as Map<String, dynamic>))
+            .toList();
+      }
       notifyListeners();
     } catch (_) {
       // Keep default seed data if local file schema is corrupted.
@@ -170,6 +189,9 @@ class AppState extends ChangeNotifier {
       'activeDrawingId': _activeDrawingId,
       'schedulePlotSize': _schedulePlotSize,
       'scheduleTasks': _scheduleTasks.map((t) => t.toJson()).toList(),
+      'activeSubscription': _activeSubscription.name,
+      'remainingConsultCredits': _remainingConsultCredits,
+      'bookings': _bookings.map((b) => b.toJson()).toList(),
     });
   }
 
@@ -472,6 +494,46 @@ class AppState extends ChangeNotifier {
       ..._scheduleTasks,
       newTask,
     ]);
+    notifyListeners();
+    _persist();
+  }
+
+  // Subscriptions & 1-to-1 Expert Consultations
+  void activateSubscription(SubscriptionTier tier) {
+    _activeSubscription = tier;
+    final plan = ConsultationCatalog.plans.firstWhere(
+      (p) => p.tier == tier,
+      orElse: () => ConsultationCatalog.plans.first,
+    );
+    _remainingConsultCredits = plan.includedSessionsPerMonth;
+    notifyListeners();
+    _persist();
+  }
+
+  void bookExpertConsultation({
+    required ExpertConsultant expert,
+    required String dateLabel,
+    required String timeSlot,
+    required String mode,
+    required String topic,
+  }) {
+    final useCredit = _remainingConsultCredits > 0;
+    if (useCredit) {
+      _remainingConsultCredits--;
+    }
+    final booking = ConsultationBooking(
+      id: 'bk-${DateTime.now().millisecondsSinceEpoch}',
+      expertName: expert.name,
+      expertTitle: expert.title,
+      dateLabel: dateLabel,
+      timeSlot: timeSlot,
+      mode: mode,
+      topic: topic,
+      coveredBySubscription: useCredit,
+      feePkr: useCredit ? 0 : expert.singleSessionFeePkr,
+      status: 'Confirmed',
+    );
+    _bookings = [booking, ..._bookings];
     notifyListeners();
     _persist();
   }

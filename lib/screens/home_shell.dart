@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import '../models/app_models.dart';
 import '../state/app_state.dart';
 import 'calculator_screen.dart';
+import 'consult_subscribe_screen.dart';
 import 'dashboard_screen.dart';
 import 'marketplace_screen.dart';
 import 'plans_guides_screen.dart';
+import 'privacy_support_screen.dart';
 import 'site_management_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -18,6 +20,23 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _tabIndex = 0;
+
+  void _openConsultScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ListenableBuilder(
+          listenable: widget.appState,
+          builder: (_, _) => ConsultSubscribeScreen(appState: widget.appState),
+        ),
+      ),
+    );
+  }
+
+  void _openPrivacyScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const PrivacySupportScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +58,8 @@ class _HomeShellState extends State<HomeShell> {
           DashboardScreen(
             appState: widget.appState,
             onNavigateTab: (idx) => setState(() => _tabIndex = idx),
+            onOpenConsult: _openConsultScreen,
+            onOpenPrivacy: _openPrivacyScreen,
           ),
           CalculatorScreen(
             appState: widget.appState,
@@ -85,15 +106,18 @@ class _HomeShellState extends State<HomeShell> {
               ],
             ),
             actions: [
-              TextButton(
-                onPressed: widget.appState.toggleLanguage,
-                child: Text(
-                  isUrdu ? 'EN' : 'اردو/RO',
-                  style: const TextStyle(
-                    color: Color(0xFFFCD34D),
-                    fontWeight: FontWeight.w700,
-                  ),
+              IconButton(
+                tooltip: '1-to-1 Expert Consultation & Pro',
+                icon: const Icon(
+                  Icons.workspace_premium_rounded,
+                  color: Color(0xFFFCD34D),
                 ),
+                onPressed: _openConsultScreen,
+              ),
+              IconButton(
+                tooltip: 'Privacy Policy & Support',
+                icon: const Icon(Icons.privacy_tip_outlined),
+                onPressed: _openPrivacyScreen,
               ),
               IconButton(
                 tooltip: isContractor

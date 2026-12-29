@@ -1,0 +1,6 @@
+# Rename this file to key.properties after generating upload-keystore.jks
+# NEVER commit key.properties or *.jks to GitHub!
+storePassword=CHANGE_ME_STORE_PASSWORD
+keyPassword=CHANGE_ME_KEY_PASSWORD
+keyAlias=upload
+storeFile=../upload-keystore.jks

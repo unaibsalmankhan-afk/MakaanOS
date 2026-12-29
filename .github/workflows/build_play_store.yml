@@ -24,16 +24,25 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Decode Play Store Keystore (if configured in GitHub Secrets)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+      - name: Configure Play Store Keystore (when Secrets are set)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/upload-keystore.jks
-          cat <<EOF > android/key.properties
-          storePassword=${{ secrets.STORE_PASSWORD }}
-          keyPassword=${{ secrets.KEY_PASSWORD }}
-          keyAlias=${{ secrets.KEY_ALIAS }}
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/upload-keystore.jks
+            cat <<EOF > android/key.properties
+          storePassword=$STORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=${KEY_ALIAS:-upload}
           storeFile=../upload-keystore.jks
           EOF
+            echo "Release keystore configured!"
+          else
+            echo "No release keystore secrets set yet; building with debug signing config for testing."
+          fi
 
       - name: Install dependencies & run tests
         run: |

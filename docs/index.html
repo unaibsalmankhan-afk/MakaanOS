@@ -3,40 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — MakaanOS</title>
+  <title>MakaanOS — Complete Construction Super App</title>
+  <meta name="description" content="Construction Cost Calculator (Live Monthly PKR Rates), DWG/PDF Quantity Take-Off (QTO), Easy Schedule, Site Khata, Labor Hazri, Marketplace & 1-to-1 Expert Consultations." />
+  <link rel="icon" type="image/png" href="./assets/app_icon.png" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; color: #1e293b; max-width: 780px; margin: 0 auto; padding: 32px 20px; background: #f8fafc; }
-    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; }
-    h1 { color: #0f172a; margin-top: 0; }
-    h2 { color: #d97706; margin-top: 24px; font-size: 1.15rem; }
-    p, li { color: #334155; }
-    a { color: #2563eb; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #d97706 100%);
+      color: #ffffff;
+      padding: 36px 20px 44px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-left: 16px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      font-weight: 900;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .banner-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.22);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.3);
+    }
+    .banner-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .section { padding: 40px 20px; }
+    .section h2 {
+      text-align: center;
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+    .section p.lead {
+      text-align: center;
+      color: #475569;
+      margin: 0 0 28px;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; }
+    .card p { margin: 0; font-size: 0.9rem; color: #475569; }
+    .install-box {
+      background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+      border: 1px solid #bfdbfe;
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 28px;
+    }
+    .install-box h3 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+    .install-box ol { margin: 0; padding-left: 20px; color: #334155; font-size: 0.92rem; }
+    .install-box li { margin-bottom: 6px; }
+    footer {
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 26px 20px;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.88rem;
+    }
+    footer a { color: #2563eb; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Privacy Policy — MakaanOS</h1>
-    <p><strong>Effective Date:</strong> December 2026</p>
-    <p><strong>Developer Contact:</strong> <a href="mailto:unaibsalmankhan@gmail.com">unaibsalmankhan@gmail.com</a></p>
-    <p><strong>MakaanOS</strong> ("we", "our", or "the App") respects your privacy. This Privacy Policy explains how MakaanOS handles information when you use our mobile application.</p>
+  <header class="hero">
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <img src="./assets/app_icon.png" alt="MakaanOS Icon" />
+          <span>MakaanOS</span>
+        </div>
+        <div class="nav-links">
+          <a href="./app/">Open Web App</a>
+          <a href="https://github.com/unaibsalmankhan-afk/MakaanOS/releases/latest/download/MakaanOS-v1.0.0.apk">Download APK</a>
+          <a href="./privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
 
-    <h2>1. Local-First Data Storage</h2>
-    <p>All construction estimates, project budgets, Khata expense records, labor attendance (Hazri), construction schedules, DWG/DXF/PDF drawing measurements, and custom material rates you create in MakaanOS are stored <strong>locally on your device</strong>. We do not sell, rent, or transmit your personal construction data to third-party advertisers.</p>
+      <div class="hero-grid">
+        <div>
+          <span class="badge">🇵🇰 Free Launch • Android + iPhone + Web</span>
+          <h1>Ghar Banana Ab Bilkul Asaan — MakaanOS</h1>
+          <p class="subtitle">
+            All-in-One Construction Super App: Live Monthly PKR Material Rates, DWG/PDF Quantity Take-Off (QTO), Easy Construction Schedule, Site Khata &amp; Labor Hazri, Marketplace, aur 1-to-1 Expert Civil Engineer &amp; Architect Consultations.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./app/">🚀 Open Live Web App</a>
+            <a class="btn btn-secondary" href="https://github.com/unaibsalmankhan-afk/MakaanOS/releases/latest/download/MakaanOS-v1.0.0.apk">📥 Download Android APK</a>
+          </div>
+        </div>
+        <div class="banner-card">
+          <img src="./assets/feature_banner.png" alt="MakaanOS Construction Super App Banner" />
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <h2>2. Files You Choose to Import (DWG / DXF / PDF)</h2>
-    <p>When you import a DWG, DXF, or PDF drawing file for Quantity Take-Off (QTO), the file is processed strictly on your device to calculate material quantities and BOQ estimates, unless you explicitly choose to share it during a 1-to-1 consultation session.</p>
+  <main class="section">
+    <div class="container">
+      <h2>Sab Kuch Aik Hi App Mein</h2>
+      <p class="lead">Homeowners, Contractors, Civil Engineers aur Material Suppliers ke liye design ki gayi.</p>
 
-    <h2>3. Subscriptions &amp; 1-to-1 Online Consultations</h2>
-    <p>MakaanOS offers optional subscription plans (Builder Pro and VIP Architect &amp; Contractor) for 1-to-1 online consultations with verified Civil Engineers and Architects. On Google Play releases, all digital subscriptions and in-app purchases are processed securely through <strong>Google Play Billing</strong>; we do not store your credit card or banking details. You may manage or cancel your subscription at any time via <strong>Google Play Store → Payments &amp; subscriptions</strong>.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon" style="background: linear-gradient(135deg,#0284c7,#4f46e5);">📐</div>
+          <h3>DWG / DXF / PDF Quantity Take-Off</h3>
+          <p>Drawing import karein, scale calibrate karein aur walls, slabs, tiles, columns, doors &amp; windows se pakka BOQ &amp; CSV nikalen.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: linear-gradient(135deg,#f59e0b,#ea580c);">🧮</div>
+          <h3>Cost Calculator (Live Monthly Rates)</h3>
+          <p>3, 5, 7, 10 Marla &amp; 1 Kanal Grey Structure + Finishing cost, har month ke city-wise Pakistan market rates ke sath.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: linear-gradient(135deg,#4f46e5,#06b6d4);">📅</div>
+          <h3>Easy Planning &amp; Schedule</h3>
+          <p>Start Date aur Plot Size chunein — poora stage-by-stage timeline aur Expected Handover Date 1 tap mein tayar.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: linear-gradient(135deg,#10b981,#047857);">📒</div>
+          <h3>Site Khata, Hazri &amp; Daily Diary</h3>
+          <p>Multi-site budget tracking, paid vs pending udhaar bills, 1-tap Mistri/Mazdoor hazri aur daily work logs.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: linear-gradient(135deg,#ec4899,#be185d);">🛒</div>
+          <h3>Services &amp; Material Marketplace</h3>
+          <p>Lahore, Islamabad, Karachi, Rawalpindi, Multan ke verified Contractors, Architects, Plumbers &amp; Material Suppliers.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: linear-gradient(135deg,#7c3aed,#db2777);">🎓</div>
+          <h3>1-to-1 Expert Consultations</h3>
+          <p>Verified PEC Civil Engineers aur Architects se 1-to-1 online video call, drawing audit aur Builder Pro subscriptions.</p>
+        </div>
+      </div>
 
-    <h2>4. Data Deletion &amp; Control</h2>
-    <p>You can delete all locally stored project data at any time by clearing the app's storage in your Android device settings or uninstalling the App. To request deletion of any consultation booking records, email us at <a href="mailto:unaibsalmankhan@gmail.com">unaibsalmankhan@gmail.com</a>.</p>
+      <div class="install-box">
+        <h3>📱 Apne Phone Par Install Kaise Karein (100% Free)</h3>
+        <ol>
+          <li><strong>Android Phone (Direct APK):</strong> Upar <b>Download Android APK</b> par tap karein → download complete hone par file kholen → <em>"Install from this source"</em> allow karke install kar lein.</li>
+          <li><strong>iPhone ya Bina Download Chalane Ke Liye:</strong> Upar <b>Open Live Web App</b> par tap karein → browser menu mein <b>"Add to Home Screen"</b> select karein — bilkul asli app icon ban jayega!</li>
+        </ol>
+      </div>
+    </div>
+  </main>
 
-    <h2>5. Children's Privacy</h2>
-    <p>MakaanOS is a construction planning and engineering utility designed for adult homeowners, builders, engineers, and contractors, and does not knowingly collect personal data from children under 13.</p>
-
-    <h2>6. Contact Us</h2>
-    <p>If you have any questions regarding this Privacy Policy, subscriptions, or expert consultations, please contact: <strong><a href="mailto:unaibsalmankhan@gmail.com">unaibsalmankhan@gmail.com</a></strong>.</p>
-  </div>
+  <footer>
+    <div class="container">
+      <p><strong>MakaanOS</strong> — Complete Construction Super App (<code>com.makaanos.app</code>)</p>
+      <p>
+        Support &amp; Consultations: <a href="mailto:unaibsalmankhan@gmail.com">unaibsalmankhan@gmail.com</a>
+        &nbsp;•&nbsp;
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/unaibsalmankhan-afk/MakaanOS">GitHub</a>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>

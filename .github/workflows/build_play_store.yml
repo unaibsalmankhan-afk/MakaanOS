@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build-android:
     runs-on: ubuntu-latest
@@ -54,6 +57,19 @@ jobs:
         run: |
           flutter build appbundle --release
           flutter build apk --release
+
+      - name: Publish Direct Download APK to GitHub Release v1.0.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk MakaanOS-v1.0.0.apk
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 MakaanOS-v1.0.0.apk --clobber
+          else
+            gh release create v1.0.0 MakaanOS-v1.0.0.apk \
+              --title "MakaanOS v1.0.0 — Complete Construction Super App" \
+              --notes "Official signed release of MakaanOS (com.makaanos.app). Support: unaibsalmankhan@gmail.com"
+          fi
 
       - name: Upload Play Store AAB Artifact
         uses: actions/upload-artifact@v4

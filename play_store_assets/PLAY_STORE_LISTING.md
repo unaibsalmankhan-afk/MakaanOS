@@ -1,16 +1,16 @@
-# TameerPro — Ready-to-Paste Google Play Store Listing & Launch Checklist
+# MakaanOS — Ready-to-Paste Google Play Store Listing & Launch Checklist
 
 ## 1. Store Listing Copy (Copy & Paste into Google Play Console)
 
 ### App Name (Max 30 characters)
-`TameerPro: Construction & QTO`
+`MakaanOS: Construction & QTO`
 
 ### Short Description (Max 80 characters)
 `Construction cost calculator, DWG/PDF QTO, site khata, labor hazri & schedule.`
 
 ### Full Description (Max 4000 characters)
 ```text
-TameerPro is your all-in-one construction super app designed for homeowners, builders, civil engineers, and contractors. Whether you are building a 3 Marla, 5 Marla, 10 Marla, or 1 Kanal house, TameerPro simplifies every step — from cost estimation and DWG/PDF Quantity Take-Off (QTO) to daily site khata, labor attendance (hazri), schedules, and verified contractor/material directories.
+MakaanOS is your all-in-one construction super app designed for homeowners, builders, civil engineers, and contractors. Whether you are building a 3 Marla, 5 Marla, 10 Marla, or 1 Kanal house, MakaanOS simplifies every step — from cost estimation and DWG/PDF Quantity Take-Off (QTO) to daily site khata, labor attendance (hazri), schedules, and verified contractor/material directories.
 
 KEY FEATURES:
 
@@ -52,8 +52,8 @@ Simple, colorful, bilingual (English & Roman Urdu friendly), and works offline w
 - **Tags**: `Construction`, `Calculator`, `Home Design`, `Project Management`, `Architecture`
 - **Content Rating (IARC)**: `Everyone` / `PEGI 3`
 - **Play Console Subscription Product IDs** (Monetize → Subscriptions):
-  - `tameerpro_builder_pro_monthly` — Builder Pro (Rs. 1,499/mo, 2× 1-to-1 Expert Consultations)
-  - `tameerpro_vip_expert_monthly` — VIP Architect & Contractor (Rs. 3,999/mo, up to 10× 1-to-1 Consultations)
+  - `makaanos_builder_pro_monthly` — Builder Pro (Rs. 1,499/mo, 2× 1-to-1 Expert Consultations)
+  - `makaanos_vip_expert_monthly` — VIP Architect & Contractor (Rs. 3,999/mo, up to 10× 1-to-1 Consultations)
 
 ---
 
@@ -102,9 +102,9 @@ Your Play Store upload file will be at:
 
 ## 5. Google Play Console Publishing Steps
 1. Open [Google Play Console](https://play.google.com/console) and create a Developer Account (one-time USD 25 registration fee; verify ID + phone).
-2. Click **Create app** → Name: `TameerPro` → Default language: `English` → App (Free).
+2. Click **Create app** → Name: `MakaanOS` → Default language: `English` → App (Free).
 3. Complete all items on the **Dashboard** (Privacy Policy, App Access, Ads = No, Content Rating, Target Audience = 18+, Data Safety, Main Store Listing).
 4. Upload `app-release.aab`:
    - **Personal accounts (created after Nov 2023)**: Google requires **Closed Testing** with at least **12 opted-in testers for 14 consecutive days** before unlocking **Production** access. Invite 12 friends/colleagues via email list, share the opt-in link, and keep them opted in for 14 days.
    - **Organization accounts (D-U-N-S verified)**: Can submit directly to **Production**.
-5. Once approved, click **Send changes for review** → TameerPro goes live on Google Play!
+5. Once approved, click **Send changes for review** → MakaanOS goes live on Google Play!

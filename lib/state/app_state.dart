@@ -264,7 +264,7 @@ class AppState extends ChangeNotifier {
           id: 'log-${DateTime.now().millisecondsSinceEpoch}',
           date: DateTime.now(),
           stage: 'Kickoff',
-          note: 'Project created from TameerPro estimator.',
+          note: 'Project created from MakaanOS estimator.',
           workersPresent: 0,
         ),
       ],

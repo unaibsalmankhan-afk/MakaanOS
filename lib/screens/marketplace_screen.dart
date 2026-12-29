@@ -211,7 +211,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen>
                           verified: true,
                           phone: phoneCtrl.text.trim(),
                           description: descCtrl.text.trim().isEmpty
-                              ? 'Newly listed verified provider on TameerPro.'
+                              ? 'Newly listed verified provider on MakaanOS.'
                               : descCtrl.text.trim(),
                           experienceYears: 5,
                         ),

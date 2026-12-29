@@ -1,4 +1,4 @@
-package com.tameerpro.tameer_pro
+package com.makaanos.app
 
 import io.flutter.embedding.android.FlutterActivity
 

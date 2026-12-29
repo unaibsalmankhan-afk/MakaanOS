@@ -168,11 +168,11 @@ void main() {
     });
   });
 
-  testWidgets('TameerPro app navigates across all 5 modules including DWG/PDF QTO & Schedule', (tester) async {
+  testWidgets('MakaanOS app navigates across all 5 modules including DWG/PDF QTO & Schedule', (tester) async {
     final appState = AppState();
-    await tester.pumpWidget(TameerProApp(appState: appState));
+    await tester.pumpWidget(MakaanOSApp(appState: appState));
 
-    expect(find.text('TameerPro'), findsOneWidget);
+    expect(find.text('MakaanOS'), findsOneWidget);
 
     await tester.tap(find.text('Calculator'));
     await tester.pumpAndSettle();

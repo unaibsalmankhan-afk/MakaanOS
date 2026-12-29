@@ -128,7 +128,7 @@ class ConsultationCatalog {
     ),
     SubscriptionPlan(
       tier: SubscriptionTier.builderPro,
-      playStoreProductId: 'tameerpro_builder_pro_monthly',
+      playStoreProductId: 'makaanos_builder_pro_monthly',
       name: 'Builder Pro',
       priceLabel: 'Rs. 1,499',
       billingCycle: '/ month',
@@ -144,7 +144,7 @@ class ConsultationCatalog {
     ),
     SubscriptionPlan(
       tier: SubscriptionTier.vipAnnual,
-      playStoreProductId: 'tameerpro_vip_expert_monthly',
+      playStoreProductId: 'makaanos_vip_expert_monthly',
       name: 'VIP Architect & Contractor',
       priceLabel: 'Rs. 3,999',
       billingCycle: '/ month',

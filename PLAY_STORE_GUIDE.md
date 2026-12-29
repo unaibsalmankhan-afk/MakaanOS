@@ -1,8 +1,8 @@
-# TameerPro — Google Play Store Launch Guide
+# MakaanOS — Google Play Store Launch Guide
 
 ## 1. Change App Name or Package ID (Optional)
-- **App Display Name**: `android/app/src/main/AndroidManifest.xml` (`android:label="TameerPro"`)
-- **Application ID**: `android/app/build.gradle.kts` (`applicationId = "com.tameerpro.tameer_pro"`)
+- **App Display Name**: `android/app/src/main/AndroidManifest.xml` (`android:label="MakaanOS"`)
+- **Application ID**: `android/app/build.gradle.kts` (`applicationId = "com.makaanos.app"`)
 
 ## 2. Generate Your Play Store Upload Keystore
 Run once on your computer (keep the `.jks` file & passwords safe — Google Play requires the same key for future updates):

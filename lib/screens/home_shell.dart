@@ -47,7 +47,7 @@ class _HomeShellState extends State<HomeShell> {
         final isUrdu = widget.appState.romanUrduLabels;
 
         final titles = [
-          'TameerPro',
+          'MakaanOS',
           isUrdu ? 'Cost & BOQ Calculator' : 'BOQ Cost Calculator',
           isUrdu ? 'Site Khata & Hazri' : 'Site Management',
           isUrdu ? 'Services & Materials' : 'Marketplace',

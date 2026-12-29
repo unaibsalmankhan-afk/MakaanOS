@@ -7,18 +7,18 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final appState = AppState();
   appState.loadFromStorage();
-  runApp(TameerProApp(appState: appState));
+  runApp(MakaanOSApp(appState: appState));
 }
 
-class TameerProApp extends StatelessWidget {
+class MakaanOSApp extends StatelessWidget {
   final AppState appState;
 
-  const TameerProApp({super.key, required this.appState});
+  const MakaanOSApp({super.key, required this.appState});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'TameerPro — Construction Super App',
+      title: 'MakaanOS — Complete Construction Super App',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       home: HomeShell(appState: appState),

@@ -1,4 +1,4 @@
-name: Build TameerPro Play Store Bundle (AAB & APK)
+name: Build MakaanOS Play Store Bundle (AAB & APK)
 
 on:
   workflow_dispatch:
@@ -49,11 +49,11 @@ jobs:
       - name: Upload Play Store AAB Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TameerPro-PlayStore-AAB
+          name: MakaanOS-PlayStore-AAB
           path: build/app/outputs/bundle/release/app-release.aab
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TameerPro-Android-APK
+          name: MakaanOS-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
